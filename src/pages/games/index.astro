@@ -19,6 +19,7 @@ const supportStatus: Record<string, string> = {
   konami_gq: 'Supported',
   namco_system11: 'Supported',
   namco_system12: 'Supported',
+  namco_system10: 'Supported',
   capcom_zn1: 'Supported',
   capcom_zn2: 'Supported',
   taito_gnet: 'Supported',
@@ -50,6 +51,12 @@ function getDisplaySystemId(systemId: string) {
 }
 
 const games = Object.entries(gameEntries)
+  .filter(([, value]) => {
+    const game = value as Record<string, any>;
+    return game.system !== 'namco_system10' ||
+      (game.properties?.inputProfile !== 'mgexio_medal' &&
+        !String(game.hardwareProfile ?? '').startsWith('ns10_medalnt'));
+  })
   .map(([id, value]) => {
     const game = value as Record<string, any>;
     const displaySystemId = getDisplaySystemId(String(game.system));

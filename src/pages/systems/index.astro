@@ -134,6 +134,32 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       <article class="hardware-card supported-hardware">
         <div class="hardware-card-header">
           <div>
+            <span class="hardware-manufacturer">Namco</span>
+            <h3>Namco System 10</h3>
+          </div>
+          <span class="status-badge supported">Supported</span>
+        </div>
+
+        <SystemScreenshot shortname="taiko6" title="Taiko no Tatsujin 6" />
+
+        <p>
+          Namco's PlayStation-derived arcade hardware with game-specific
+          ROM and NAND storage, protection hardware, and specialized controls.
+          Taiko titles also use CD-ROM media.
+        </p>
+
+        <div class="hardware-tags">
+          <span>ROM / NAND</span>
+          <span>CD-ROM</span>
+          <span>Lightgun</span>
+          <span>Drum Controls</span>
+          <span>Specialized Controls</span>
+        </div>
+      </article>
+
+      <article class="hardware-card supported-hardware">
+        <div class="hardware-card-header">
+          <div>
             <span class="hardware-manufacturer">Capcom</span>
             <h3>Capcom ZN-1</h3>
           </div>
@@ -349,16 +375,6 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
     </div>
 
     <div class="planned-system-grid">
-
-      <article class="planned-system-card">
-        <span class="hardware-manufacturer">Namco</span>
-        <h3>System 10</h3>
-        <span class="status-badge development">In Development</span>
-        <p>
-          Later Namco PlayStation-derived hardware with additional storage
-          and protection requirements.
-        </p>
-      </article>
 
       <article class="planned-system-card">
         <span class="hardware-manufacturer">Konami</span>

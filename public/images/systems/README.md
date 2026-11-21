@@ -6,6 +6,7 @@ Add gameplay captures from ArcadeDuck here, using the filenames below. PNG, JPG,
 | --- | --- | --- |
 | Konami GV | The Simpsons Bowling | `simpbowl.png` |
 | Konami GQ | Crypt Killer | `cryptklr.png` |
+| Namco System 10 | Taiko no Tatsujin 6 | `taiko6.jpg` |
 | Namco System 11 | Tekken 2 | `tekken2.png` |
 | Namco System 12 | Tekken Tag Tournament | `tektagt.png` |
 | Capcom ZN-1 | Street Fighter EX | `sfex.png` |
