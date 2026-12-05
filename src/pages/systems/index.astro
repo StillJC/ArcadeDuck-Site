@@ -29,6 +29,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 
       <p>
         Hardware with established ArcadeDuck support and playable game coverage.
+        Individual game compatibility may vary.
       </p>
     </div>
 
@@ -79,6 +80,56 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
           <span>SCSI</span>
           <span>Lightgun</span>
           <span>Expanded RAM</span>
+        </div>
+      </article>
+
+      <article class="hardware-card supported-hardware">
+        <div class="hardware-card-header">
+          <div>
+            <span class="hardware-manufacturer">Konami</span>
+            <h3>Konami System 573</h3>
+          </div>
+          <span class="status-badge supported">Supported</span>
+        </div>
+
+        <SystemScreenshot shortname="ddrmax2" title="DDRMAX2" />
+
+        <p>
+          PlayStation-derived hardware used by Dance Dance Revolution,
+          GuitarFreaks, DrumMania, and other Konami arcade titles, with CD-ROM
+          media, flash storage, and game-specific expansion hardware.
+        </p>
+
+        <div class="hardware-tags">
+          <span>CD-ROM / Flash</span>
+          <span>Security Cassettes</span>
+          <span>Dance Pads</span>
+          <span>Specialized Controls</span>
+        </div>
+      </article>
+
+      <article class="hardware-card supported-hardware">
+        <div class="hardware-card-header">
+          <div>
+            <span class="hardware-manufacturer">Konami</span>
+            <h3>Konami Twinkle</h3>
+          </div>
+          <span class="status-badge supported">Supported</span>
+        </div>
+
+        <SystemScreenshot shortname="bmiidx8" title="beatmania IIDX 8th style" />
+
+        <p>
+          Konami's dedicated hardware platform for the original beatmania IIDX
+          arcade series, with specialized audio hardware and seven-key and
+          turntable controls.
+        </p>
+
+        <div class="hardware-tags">
+          <span>Rhythm Games</span>
+          <span>Keysound Audio</span>
+          <span>Turntable Controls</span>
+          <span>Cabinet I/O</span>
         </div>
       </article>
 
@@ -361,43 +412,6 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       </article>
     </div>
   </section>
-<section class="systems-status-section planned-systems-section">
-    <div class="systems-group-heading">
-      <div>
-        <p class="eyebrow">Active Development</p>
-        <h2>In Development</h2>
-      </div>
-
-      <p>
-        Arcade hardware currently being implemented. Order does not represent
-        implementation priority.
-      </p>
-    </div>
-
-    <div class="planned-system-grid">
-
-      <article class="planned-system-card">
-        <span class="hardware-manufacturer">Konami</span>
-        <h3>System 573</h3>
-        <span class="status-badge development">In Development</span>
-        <p>
-          Konami PlayStation-derived arcade hardware used across a wide range
-          of cabinet and peripheral configurations.
-        </p>
-      </article>
-
-      <article class="planned-system-card">
-        <span class="hardware-manufacturer">Konami</span>
-        <h3>Twinkle</h3>
-        <span class="status-badge development">In Development</span>
-        <p>
-          Specialized Konami arcade platform retained as its own hardware family.
-        </p>
-      </article>
-
-    </div>
-  </section>
-
 
   <section class="systems-note">
     <div><p class="eyebrow">Next Steps</p><h2>Games, setup, and development</h2></div>

@@ -6,6 +6,8 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const requiredBios = [
   { system: 'Konami GV', archive: 'konamigv.zip' },
   { system: 'Konami GQ', archive: 'No separate BIOS ZIP required' },
+  { system: 'Konami System 573', archive: 'sys573.zip' },
+  { system: 'Konami Twinkle', archive: 'gq863.zip' },
   { system: 'Namco System 11', archive: 'namcoc76.zip' },
   { system: 'Namco System 12', archive: 'No separate BIOS ZIP required' },
   { system: 'Namco System 12 — Cyber Lead LED hardware', archive: 'namco_cyberlead_led.zip' },
@@ -88,9 +90,23 @@ const requiredBios = [
         </tbody>
       </table>
     </div>
+    <h3>System 573 device firmware</h3>
+    <p>
+      Depending on the game's expansion hardware, the arcade database lists
+      these additional device firmware archives: <code>k573_dio.zip</code>,
+      <code>k573kara.zip</code>, <code>k573mcr.zip</code>,
+      <code>k573msu.zip</code>, and <code>k573npu.zip</code>.
+      Not every game uses every device.
+    </p>
+    <h3>System 573 and Twinkle game media</h3>
+    <p>
+      Keep all required CHD media for the selected set. System 573 uses CD-ROM
+      and flash storage; Twinkle uses program and video CDs and an IDE hard disk.
+      The required media varies by game.
+    </p>
   </section>
   <section class="systems-note">
     <div><p class="eyebrow">ROM Sets</p><h2>Non-merged, split, and merged layouts</h2></div>
-    <p>All three MAME-style layouts are supported. The <a href={`${base}docs/command-line/#rom-layouts`}>ROM layout reference</a> explains parent archives and selecting clones from merged collections.</p>
+    <p>ArcadeDuck supports all three MAME-style layouts where the hardware handler permits them. The <a href={`${base}docs/command-line/#rom-layouts`}>ROM layout reference</a> explains parent archives and selecting clones from merged collections.</p>
   </section>
 </SiteLayout>

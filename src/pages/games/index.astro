@@ -14,32 +14,12 @@ const database = parse(databaseText);
 const systems = database.systems ?? {};
 const gameEntries = database.games ?? {};
 
-const supportStatus: Record<string, string> = {
-  konami_gv: 'Supported',
-  konami_gq: 'Supported',
-  namco_system11: 'Supported',
-  namco_system12: 'Supported',
-  namco_system10: 'Supported',
-  capcom_zn1: 'Supported',
-  capcom_zn2: 'Supported',
-  taito_gnet: 'Supported',
-  taito_gnet_zn1: 'Supported',
-  taito_fx1: 'Supported',
-  acclaim_zn1: 'Supported',
-  time_warner_zn1: 'Supported',
-  atlus_zn1: 'Supported',
-  video_system_zn1: 'Supported',
-  eighting_raizing_zn1: 'Supported',
-  tecmo_tps: 'Supported',
-};
+function getCompatibility(status: unknown) {
+  if (typeof status !== 'string' || !status.trim())
+    return 'Not rated';
 
-const supportClass: Record<string, string> = {
-  Supported: 'supported',
-  'In Development': 'development',
-};
-
-function getSupportStatus(systemId: string) {
-  return supportStatus[systemId] ?? 'In Development';
+  const label = status.trim().toLowerCase().replace(/[_-]+/g, ' ');
+  return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
 function getSystemName(systemId: string) {
@@ -66,7 +46,7 @@ const games = Object.entries(gameEntries)
       ...game,
       displaySystemId,
       systemName: getSystemName(displaySystemId),
-      supportStatus: getSupportStatus(displaySystemId),
+      compatibility: getCompatibility(game.status),
     };
   })
   .sort((a, b) =>
@@ -74,6 +54,9 @@ const games = Object.entries(gameEntries)
       String(b.sortTitle ?? b.title ?? b.id)
     )
   );
+
+const compatibilityStatuses = [...new Set(games.map((game) => game.compatibility))]
+  .sort((a, b) => a.localeCompare(b));
 
 const referencedSystems = [
   ...new Set(games.map((game) => game.displaySystemId)),
@@ -89,7 +72,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 
 <SiteLayout
   title="Games | ArcadeDuck"
-  description="Browse the ArcadeDuck arcade game database by system and development status."
+  description="Browse the ArcadeDuck arcade game database by system and game compatibility."
 >
   <section class="page-hero games-hero">
     <p class="eyebrow">Game Database</p>
@@ -99,7 +82,9 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
     <p class="page-description">
       Browse titles in ArcadeDuck's canonical arcade database. Game metadata,
       hardware information and player counts are generated
-      directly from the same database used by ArcadeDuck.
+      directly from the same database used by ArcadeDuck. Compatibility reflects
+      each set's recorded ArcadeDuck status, not MAME emulation flags.
+      Working does not imply perfect emulation.
     </p>
   </section>
 
@@ -130,11 +115,12 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       </div>
 
       <div class="game-filter">
-        <label for="support-filter">ArcadeDuck status</label>
-        <select id="support-filter">
+        <label for="compatibility-filter">Game compatibility</label>
+        <select id="compatibility-filter">
           <option value="">All statuses</option>
-          <option value="supported">Supported</option>
-          <option value="in development">In Development</option>
+          {compatibilityStatuses.map((status) => (
+            <option value={status.toLowerCase()}>{status}</option>
+          ))}
         </select>
       </div>
 
@@ -159,14 +145,15 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
             <th>System</th>
             <th>Year</th>
             <th>Players</th>
-            <th>ArcadeDuck Status</th>
+            <th>Game Compatibility</th>
           </tr>
         </thead>
 
         <tbody>
           {games.map((game) => {
-            const status = game.supportStatus;
-            const statusCss = supportClass[status] ?? 'planned';
+            const status = game.compatibility;
+            const statusCss = status === 'Working' ? 'supported' :
+              status === 'Not working' ? 'development' : 'planned';
 
             const searchText = [
               game.title,
@@ -185,7 +172,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
                 data-game-row
                 data-search={searchText}
                 data-system={game.displaySystemId.toLowerCase()}
-                data-support={status.toLowerCase()}
+                data-compatibility={status.toLowerCase()}
               >
                 <td class="game-title-cell">
                   <strong>{game.title ?? game.id}</strong>
@@ -223,7 +210,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   <script>
     const searchInput = document.querySelector('#game-search');
     const systemFilter = document.querySelector('#system-filter');
-    const supportFilter = document.querySelector('#support-filter');
+    const compatibilityFilter = document.querySelector('#compatibility-filter');
     const countLabel = document.querySelector('#game-count');
     const noGames = document.querySelector('#no-games');
 
@@ -241,7 +228,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
     function applyGameFilters() {
       const search = getValue(searchInput);
       const system = getValue(systemFilter);
-      const support = getValue(supportFilter);
+      const compatibility = getValue(compatibilityFilter);
 
       let visible = 0;
 
@@ -252,7 +239,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
         const matches =
           (!search || (row.dataset.search ?? '').includes(search)) &&
           (!system || row.dataset.system === system) &&
-          (!support || row.dataset.support === support);
+          (!compatibility || row.dataset.compatibility === compatibility);
 
         row.hidden = !matches;
 
@@ -270,7 +257,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
     for (const element of [
       searchInput,
       systemFilter,
-      supportFilter,
+      compatibilityFilter,
     ]) {
       element?.addEventListener('input', applyGameFilters);
       element?.addEventListener('change', applyGameFilters);
