@@ -24,7 +24,7 @@ const requiredBios = [
 ];
 ---
 
-<SiteLayout title="Setup and BIOS | ArcadeDuck" description="Set up ArcadeDuck on Windows, add BIOS and game files, and configure controls for each game.">
+<SiteLayout title="Setup and BIOS | ArcadeDuck" description="Set up ArcadeDuck on Windows and Linux, add BIOS and game files, and configure controls for each game.">
   <section class="page-hero">
     <p class="eyebrow">Getting Started</p>
     <h1>Setup and BIOS</h1>
@@ -34,8 +34,8 @@ const requiredBios = [
     <div class="planned-system-grid">
       <article class="planned-system-card">
         <span class="hardware-manufacturer">Step 1</span>
-        <h2>Download and extract</h2>
-        <p>Get the Windows x64 package from the <a href="https://github.com/StillJC/ArcadeDuck/releases">official releases</a> and extract it to the location you want to use.</p>
+        <h2>Download and install</h2>
+        <p>Choose your package on the <a href={`${base}download/`}>Download page</a>. On Windows, extract the ZIP and launch ArcadeDuck. On Linux, follow the <a href="#linux-installation">installation steps below</a>.</p>
       </article>
       <article class="planned-system-card">
         <span class="hardware-manufacturer">Step 2</span>
@@ -54,6 +54,30 @@ const requiredBios = [
       </article>
     </div>
     <p>For the video walkthrough, visit the <a href={`${base}docs/`}>documentation page</a>.</p>
+  </section>
+  <section class="systems-status-section" id="linux-installation">
+    <h2>Linux installation</h2>
+    <p>Download the x64 AppImage or Flatpak bundle from the <a href={`${base}download/`}>Download page</a>. Linux packages are currently development builds.</p>
+    <h3>AppImage</h3>
+    <p>Open a terminal in the download directory, make the AppImage executable, and launch it:</p>
+    <pre><code>chmod +x arcadeduck-linux-x64-release.AppImage{"\n"}./arcadeduck-linux-x64-release.AppImage</code></pre>
+    <p>If the AppImage reports a FUSE error, install your distribution's FUSE 2 compatibility package (for example, <code>libfuse2t64</code> on Ubuntu 24.04).</p>
+    <h3>Flatpak</h3>
+    <p>Install Flatpak using your distribution's package manager. If Flathub is not already configured for your user, add it so Flatpak can obtain the required runtime. From the download directory, run:</p>
+    <pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo{"\n"}flatpak install --user flathub org.kde.Platform//6.11{"\n"}flatpak install --user ./arcadeduck-linux-x64-release.flatpak{"\n"}flatpak run io.github.StillJC.ArcadeDuck</code></pre>
+    <p>ArcadeDuck can also be launched from the application menu. To update the Flatpak, install a newer downloaded bundle.</p>
+    <h3>Native mouse, trackball and lightgun permissions</h3>
+    <p>Native Raw Input Device mode uses evdev on Linux. ArcadeDuck needs read access to the corresponding <code>/dev/input/event*</code> devices. If the device is listed but input does not register, check its permissions.</p>
+    <p>On distributions that grant access through the <code>input</code> group, run this command once as your normal user:</p>
+    <pre><code>sudo usermod -aG input "$USER"</code></pre>
+    <p>Log out completely and log back in (or reboot), then restart ArcadeDuck. This applies to AppImage and Flatpak; Flatpak sandbox device access does not override host permissions.</p>
+    <p>The <code>input</code> group may also grant access to keyboard events. No group change is needed if device-specific udev rules or ACLs already provide access. Batocera generally does not need this step. Do not run ArcadeDuck as root.</p>
+  </section>
+  <section class="systems-status-section" id="native-input-troubleshooting">
+    <h2>Native input troubleshooting</h2>
+    <h3>Trigger works but the crosshair does not move</h3>
+    <p>In the game's controller settings, select <strong>Native Raw Input Device</strong> as the input mode and choose the mouse or lightgun you want to aim with under <strong>Physical device</strong>. Binding the trigger or other buttons does not select the aiming device.</p>
+    <p>The same physical device selection is required for native trackball movement. These settings are saved per game.</p>
   </section>
   <section class="bios-requirements" id="bios">
     <p class="eyebrow">Required Files</p>

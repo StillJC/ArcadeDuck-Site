@@ -1,5 +1,8 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const releases = 'https://github.com/StillJC/ArcadeDuck/releases';
 ---
 
 <SiteLayout title="Download | ArcadeDuck">
@@ -8,27 +11,30 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <h1>Download</h1>
 
     <p class="page-description">
-      Download the latest public ArcadeDuck build from the official GitHub releases page.
+      Download ArcadeDuck for Windows or Linux from the official GitHub releases.
     </p>
   </section>
 
   <section class="placeholder-panel">
-    <h2>ArcadeDuck Releases</h2>
-
+    <h2>Windows x64</h2>
+    <p>Extract the ZIP package and launch ArcadeDuck.</p>
     <p>
-      Current builds, release notes, and downloadable packages are published
-      through the ArcadeDuck GitHub repository.
+      <a class="button button-primary" href={`${releases}/latest/download/arcadeduck-windows-x64-release.zip`}>Stable ZIP</a>
+      <a class="button button-secondary" href={`${releases}/download/dev/arcadeduck-windows-x64-release.zip`}>Development ZIP</a>
     </p>
 
+    <h2>Linux x64</h2>
+    <p>Linux packages are currently available on the development release channel.</p>
     <p>
-      <a
-        class="button button-primary"
-        href="https://github.com/StillJC/ArcadeDuck/releases"
-        target="_blank"
-        rel="noreferrer"
-      >
-        View ArcadeDuck Releases
-      </a>
+      <a class="button button-primary" href={`${releases}/download/dev/arcadeduck-linux-x64-release.AppImage`}>Download AppImage</a>
+      <a class="button button-secondary" href={`${releases}/download/dev/arcadeduck-linux-x64-release.flatpak`}>Download Flatpak</a>
+    </p>
+    <p>See the <a href={`${base}docs/setup/#linux-installation`}>Linux installation guide</a> for setup and native input permissions.</p>
+
+    <h2>ArcadeDuck Releases</h2>
+    <p>For release notes, additional assets, and all available builds:</p>
+    <p>
+      <a class="button button-secondary" href={releases} target="_blank" rel="noreferrer">View ArcadeDuck Releases</a>
     </p>
   </section>
 </SiteLayout>

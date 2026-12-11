@@ -16,12 +16,12 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       </p>
 
       <p class="hero-description">
-        Bring PlayStation-derived arcade games to Windows, with controls,
+        Bring PlayStation-derived arcade games to Windows and Linux, with controls,
         devices, and settings built around the original machines.
       </p>
 
       <div class="hero-actions">
-        <a class="button button-primary" href="https://github.com/StillJC/ArcadeDuck/releases" target="_blank" rel="noreferrer">
+        <a class="button button-primary" href={`${base}download/`}>
           Download
         </a>
 
@@ -46,7 +46,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   <section class="status-strip" aria-label="ArcadeDuck project status">
     <div class="status-item">
       <span class="status-label">Platform</span>
-      <strong>Windows x64</strong>
+      <strong>Windows / Linux x64</strong>
     </div>
 
     <div class="status-item">
